@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 import base64
 import os
-from typing import Any, Coroutine, Dict
+from typing import Any, Dict
 import httpx
 from mcp.server.fastmcp import FastMCP
 
@@ -164,10 +164,14 @@ async def fofa_search_tool(query: str, fields="", size: int = 50) -> dict[str, A
 
 
 @mcp.tool()
-async def fofa_userinfo_tool() -> Coroutine[Any, Any, Any | None]:
+async def fofa_userinfo_tool() -> Any | None:
     """ 查询 FOFA 账户信息 """
     return await fofa_userinfo()
 
+
+def main():
+    # 启动MCP服务器
+    mcp.run(transport='stdio')
 
 if __name__ == "__main__":
     # import asyncio
